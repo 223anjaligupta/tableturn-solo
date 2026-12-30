@@ -1,0 +1,31 @@
+﻿
+> model MenuItem {
+    id          String      @id @default(uuid())
+    outletId    String
+    outlet      Outlet      @relation(fields: 
+[outletId], references: [id])
+    dishCode    String
+    dishName    String
+    portion     PortionType
+    price       Decimal     @db.Decimal(10, 2)
+    isAvailable Boolean     @default(true)
+    orderItems  OrderItem[]
+  
+    @@unique([outletId, dishCode, portion])
+  }
+> model DumBatch {
+    id              String      @id @default(uuid())
+    outletId        String
+    outlet          Outlet      @relation(fields: 
+[outletId], references: [id])
+    dishName        String
+    batchDate       DateTime
+    startTime       DateTime
+    totalPlates     Decimal     @db.Decimal(10, 2)
+    remainingPlates Decimal     @db.Decimal(10, 2)
+    isClosed        Boolean     @default(false)
+    orderItems      OrderItem[]
+    createdAt       DateTime    @default(now())
+  
+
+
